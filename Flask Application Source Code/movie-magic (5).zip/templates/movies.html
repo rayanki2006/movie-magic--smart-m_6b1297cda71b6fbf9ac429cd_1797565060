@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import movie_card %}
+{% block title %}Movies · Movie Magic{% endblock %}
+{% block content %}
+<h1 class="page-title">Find a movie</h1>
+
+<form class="search card" method="get" action="{{ url_for('movies.list_movies') }}">
+  <input type="hidden" name="status" value="{{ status }}">
+  <label>Search by title
+    <input type="search" name="q" value="{{ q }}" placeholder="e.g. Pabbar">
+  </label>
+  <label>City
+    <select name="city">
+      <option value="">All cities</option>
+      {% for c in cities %}<option value="{{ c }}" {{ 'selected' if c == city }}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Language
+    <select name="language">
+      <option value="">All languages</option>
+      {% for l in languages %}<option value="{{ l }}" {{ 'selected' if l == language }}>{{ l }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="tabs">
+  <a class="tab {{ 'active' if status == 'now' }}" href="{{ url_for('movies.list_movies', q=q, city=city, language=language, status='now') }}">Now Showing ({{ counts.now }})</a>
+  <a class="tab {{ 'active' if status == 'soon' }}" href="{{ url_for('movies.list_movies', q=q, city=city, language=language, status='soon') }}">Coming Soon ({{ counts.soon }})</a>
+</div>
+
+{% if movies %}
+  <div class="movie-grid">{% for m in movies %}{{ movie_card(m, city) }}{% endfor %}</div>
+{% else %}
+  <div class="card empty">
+    <h2>No movies match your search</h2>
+    <p>Try a different title, city or language, or <a href="{{ url_for('movies.list_movies', city='', status=status) }}">see all movies</a>.</p>
+  </div>
+{% endif %}
+{% endblock %}

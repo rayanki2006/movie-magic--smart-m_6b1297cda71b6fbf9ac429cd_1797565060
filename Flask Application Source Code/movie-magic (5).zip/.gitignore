@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+# local data written by the app (replaced by DynamoDB in Milestone 2)
+data/
+.DS_Store

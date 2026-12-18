@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My bookings · Movie Magic{% endblock %}
+{% block content %}
+<h1 class="page-title">My bookings</h1>
+
+<form class="search card bookings-search" method="get">
+  <label>Search by booking ID
+    <input type="search" name="q" value="{{ q }}" placeholder="e.g. MM1A2B3C4D">
+  </label>
+  <label>Status
+    <select name="status">
+      {% for f in filters %}<option value="{{ f }}" {{ 'selected' if f == status }}>{{ f|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+{% if bookings %}
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Booking ID</th><th>Movie</th><th>Theatre</th><th>Show</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for b in bookings %}
+      <tr>
+        <td><a href="{{ url_for('booking.details', booking_id=b.booking_id) }}">{{ b.booking_id }}</a></td>
+        <td>{{ b.movie_title }}</td>
+        <td>{{ b.theatre }}, {{ b.city }}</td>
+        <td>{{ b.date|pretty_date }}, {{ b.time_label }}</td>
+        <td>{{ b.seats|join(', ') }}</td>
+        <td><span class="price">{{ b.total|inr }}</span></td>
+        <td><span class="badge {{ {'Upcoming': 'ok', 'Cancelled': 'err', 'Completed': ''}[b.state] }}">{{ b.state }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif q or status != 'all' %}
+<div class="card empty">
+  <h2>No bookings found</h2>
+  <p>Nothing matches{% if q %} booking ID "{{ q }}"{% endif %}{% if status != 'all' %} with status "{{ status }}"{% endif %}.</p>
+  <a class="btn" href="{{ url_for('booking.history') }}">Show all bookings</a>
+</div>
+{% else %}
+<div class="card empty">
+  <h2>No bookings yet</h2>
+  <p>Your tickets will appear here after you book a show.</p>
+  <a class="btn" href="{{ url_for('movies.list_movies') }}">Browse movies</a>
+</div>
+{% endif %}
+{% endblock %}

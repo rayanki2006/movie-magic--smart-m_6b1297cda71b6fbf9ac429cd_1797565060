@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster of Avengers: Doomsday">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".38" r=".55"><stop offset="0" stop-color="#38BDF8" stop-opacity=".35"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#r)"/>
+<circle cx="60" cy="90" r="70" fill="none" stroke="#38BDF8" stroke-opacity=".25" stroke-width="2"/>
+<circle cx="340" cy="520" r="50" fill="#38BDF8" fill-opacity=".10"/>
+<rect x="24" y="24" width="352" height="552" rx="10" fill="none" stroke="#38BDF8" stroke-opacity=".5" stroke-width="2"/>
+<text x="200" y="70" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="#38BDF8">ENGLISH</text>
+<text text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="46" font-weight="800" fill="#fff"><tspan x="200" y="272">Avengers:</tspan><tspan x="200" y="328">Doomsday</tspan></text>
+<line x1="150" y1="480" x2="250" y2="480" stroke="#38BDF8" stroke-width="3"/>
+<text x="200" y="520" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#fff" fill-opacity=".85">COMING SOON</text>
+<text x="200" y="545" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#fff" fill-opacity=".7">Dec 18, 2026</text>
+</svg>
