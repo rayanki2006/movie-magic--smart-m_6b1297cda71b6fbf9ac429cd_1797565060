@@ -1,0 +1,182 @@
+[
+  {
+    "id": "avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "language": "English",
+    "release_date": "2026-12-18",
+    "release_label": "Dec 18, 2026",
+    "synopsis": "Directed by the Russo Brothers, Robert Downey Jr. stars as Doctor Doom alongside the Avengers, Fantastic Four, and X-Men.",
+    "url": "https://www.impawards.com/2026/avengers_doomsday.html",
+    "poster": "posters/avengers-doomsday.svg"
+  },
+  {
+    "id": "dune-part-three",
+    "title": "Dune: Part Three",
+    "language": "English",
+    "release_date": "2026-12-18",
+    "release_label": "Dec 18, 2026",
+    "synopsis": "Denis Villeneuve's conclusion to the sci-fi trilogy starring Timothée Chalamet and Zendaya.",
+    "url": "https://www.dunemovie.com/",
+    "poster": "posters/dune-part-three.svg"
+  },
+  {
+    "id": "jumanji-open-world",
+    "title": "Jumanji: Open World",
+    "language": "English",
+    "release_date": null,
+    "release_label": "In theaters (Dec 2026)",
+    "synopsis": "The final chapter of the adventure franchise starring Dwayne Johnson, Jack Black, and Kevin Hart.",
+    "url": "https://www.cinemaunited.org/",
+    "poster": "posters/jumanji-open-world.svg"
+  },
+  {
+    "id": "king-hindi",
+    "title": "King",
+    "language": "Hindi",
+    "release_date": "2026-12-24",
+    "release_label": "Dec 24, 2026",
+    "synopsis": "Siddharth Anand's action thriller starring Shah Rukh Khan, Suhana Khan, Deepika Padukone, and Abhishek Bachchan.",
+    "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
+    "poster": "posters/king-hindi.svg"
+  },
+  {
+    "id": "eetha",
+    "title": "Eetha",
+    "language": "Hindi",
+    "release_date": null,
+    "release_label": "In theaters (Dec 2026)",
+    "synopsis": "Biographical drama starring Shraddha Kapoor and Randeep Hooda, inspired by folk artist Vithabai Narayangaonkar.",
+    "url": "https://www.nowrunning.com/la/",
+    "poster": "posters/eetha.svg"
+  },
+  {
+    "id": "maatrubhumi",
+    "title": "Maatrubhumi: May War Rest in Peace",
+    "language": "Hindi",
+    "release_date": null,
+    "release_label": "In theaters (Dec 2026)",
+    "synopsis": "Military drama starring Salman Khan and Chitrangada Singh.",
+    "url": "https://www.nowrunning.com/la/",
+    "poster": "posters/maatrubhumi.svg"
+  },
+  {
+    "id": "vrushakarma",
+    "title": "Vrushakarma",
+    "language": "Telugu",
+    "release_date": "2026-12-04",
+    "release_label": "Dec 4, 2026",
+    "synopsis": "Mythological supernatural thriller starring Naga Chaitanya and Meenakshi Chaudhary about uncovering a 5,000-year-old prophecy.",
+    "url": "https://www.imdb.com/title/tt28666886/",
+    "poster": "posters/vrushakarma.svg"
+  },
+  {
+    "id": "aakasamlo-oka-tara",
+    "title": "Aakasamlo Oka Tara",
+    "language": "Telugu",
+    "release_date": null,
+    "release_label": "In theaters (Nov 2026)",
+    "synopsis": "Inspirational drama starring Dulquer Salmaan and Shruti Haasan about a rural woman striving to become an astronaut.",
+    "url": "https://teluguswag.com/telugu-movies-in-usa/",
+    "poster": "posters/aakasamlo-oka-tara.svg"
+  },
+  {
+    "id": "king-100",
+    "title": "King 100",
+    "language": "Telugu",
+    "release_date": "2026-12-24",
+    "release_label": "Dec 24, 2026",
+    "synopsis": "Milestone 100th film starring Nagarjuna Akkineni, Tabu, and Ashok Selvan in a rags-to-riches action-family drama.",
+    "url": "https://www.siasat.com/list-of-20-movies-releasing-in-december-2026-king-to-avengers-3591062/",
+    "poster": "posters/king-100.svg"
+  },
+  {
+    "id": "january-12-vidudala",
+    "title": "January 12 Vidudala",
+    "language": "Telugu",
+    "release_date": "2027-01-12",
+    "release_label": "Jan 12, 2027",
+    "synopsis": "Festive Sankranthi family comedy-drama starring Venkatesh, Nandamuri Kalyan Ram, Keerthy Suresh, and Krithi Shetty.",
+    "url": "https://www.district.in/",
+    "poster": "posters/january-12-vidudala.svg"
+  },
+  {
+    "id": "dada-nbk-111",
+    "title": "DADA (NBK 111)",
+    "language": "Telugu",
+    "release_date": "2026-12-24",
+    "release_label": "Dec 24, 2026",
+    "synopsis": "Set in 1980s Mumbai, an uncompromising underworld don (Nandamuri Balakrishna) dismantles a corporate criminal syndicate.",
+    "url": "https://www.imdb.com/title/tt36578708/",
+    "poster": "posters/dada-nbk-111.svg"
+  },
+  {
+    "id": "alias-rukmini",
+    "title": "Alias Rukmini",
+    "language": "Telugu",
+    "release_date": "2026-12-04",
+    "release_label": "Dec 4, 2026",
+    "synopsis": "Romantic comedy starring Nithiin as a quiet stenographer whose secret identity as an edgy fiction writer is discovered by his wife.",
+    "url": "https://www.imdb.com/title/tt43731538/",
+    "poster": "posters/alias-rukmini.svg"
+  },
+  {
+    "id": "reality-ka13",
+    "title": "Reality (KA13)",
+    "language": "Telugu",
+    "release_date": "2026-12-25",
+    "release_label": "Dec 25, 2026",
+    "synopsis": "Slice-of-life family drama starring Kiran Abbavaram as a young chef juggling family debts and everyday responsibilities.",
+    "url": "https://www.district.in/movies/reality-movie-tickets-MV235531",
+    "poster": "posters/reality-ka13.svg"
+  },
+  {
+    "id": "pabbar",
+    "title": "Pabbar",
+    "language": "Kannada",
+    "release_date": "2026-12-11",
+    "release_label": "Dec 11, 2026",
+    "synopsis": "Crime thriller starring Dheeren Ramkumar and Amrutha Prem, with a special appearance by Shiva Rajkumar.",
+    "url": "https://in.bookmyshow.com/movies/mysuru-mysore/pabbar/ET00445625",
+    "poster": "posters/pabbar.svg"
+  },
+  {
+    "id": "father",
+    "title": "Father",
+    "language": "Kannada",
+    "release_date": "2026-12-04",
+    "release_label": "Dec 4, 2026",
+    "synopsis": "Intense Kannada drama thriller featured in Karnataka's December theatrical lineup.",
+    "url": "https://in.bookmyshow.com/",
+    "poster": "posters/father.svg"
+  },
+  {
+    "id": "train",
+    "title": "Train",
+    "language": "Tamil",
+    "release_date": "2026-12-04",
+    "release_label": "Dec 4, 2026",
+    "synopsis": "Action thriller directed by Mysskin and starring Vijay Sethupathi and Shruti Haasan.",
+    "url": "https://en.wikipedia.org/wiki/Train_(2026_film)",
+    "poster": "posters/train.svg"
+  },
+  {
+    "id": "mayan",
+    "title": "Mayan: Chapter 1 – Beyond the Shadows",
+    "language": "Malayalam",
+    "release_date": "2026-12-03",
+    "release_label": "Dec 3, 2026",
+    "synopsis": "Supernatural occult thriller starring Jayasurya and Nyla Usha.",
+    "url": "https://www.imdb.com/title/tt40919730/",
+    "poster": "posters/mayan.svg"
+  },
+  {
+    "id": "athimanoharam",
+    "title": "Athimanoharam",
+    "language": "Malayalam",
+    "release_date": "2026-12-24",
+    "release_label": "Dec 24, 2026",
+    "synopsis": "Action-comedy starring Mohanlal and Meera Jasmine.",
+    "url": "https://www.imdb.com/calendar/?region=in",
+    "poster": "posters/athimanoharam.svg"
+  }
+]

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Booking {{ b.booking_id }} · Movie Magic{% if b.state == 'Upcoming' and not b.can_cancel %}
+  <p class="muted center-text no-print">Cancellation closes {{ cutoff }} hours before the show.</p>
+{% elif b.can_cancel %}
+  <p class="muted center-text no-print">You can cancel until {{ cutoff }} hours before the show.</p>
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="confirm-banner">
+  <span class="badge {{ {'Upcoming': 'ok', 'Cancelled': 'err', 'Completed': ''}[b.state] }}">{{ b.state }}</span>
+  <h1 style="margin-top:.6rem">{{ 'Booking cancelled' if b.state == 'Cancelled' else 'Your ticket' }}</h1>
+</div>
+
+<article class="ticket">
+  <div class="ticket-head"><h2>{{ b.movie_title }}</h2><p>{{ b.theatre }}, {{ b.city }}</p></div>
+  <div class="ticket-body">
+    <dl class="fields">
+      <div><dt>Booking ID</dt><dd>{{ b.booking_id }}</dd></div>
+      <div><dt>Status</dt><dd>{{ b.state }}</dd></div>
+      <div><dt>Show date</dt><dd>{{ b.date|pretty_date }}</dd></div>
+      <div><dt>Show time</dt><dd>{{ b.time_label }}</dd></div>
+      <div><dt>Seats ({{ b.seats|length }})</dt><dd>{% for s in b.seats %}{{ s }} ({{ categories[s] }}){{ ', ' if not loop.last }}{% endfor %}</dd></div>
+    </dl>
+    <div class="ticket-total">
+      <div class="sum-row"><span class="ticket-price-label">Ticket Price</span><span class="price">{{ b.subtotal|inr }}</span></div>
+      <div class="sum-row"><span class="ticket-price-label">GST ({{ gst_percent }}%)</span><span class="price">{{ b.gst|inr }}</span></div>
+      <div class="sum-row"><span class="ticket-price-label">Total Amount</span><span class="ticket-price-amount">{{ b.total|inr }}</span></div>
+    </div>
+  </div>
+</article>
+
+<div class="actions center no-print">
+  {% if b.state != 'Cancelled' %}<button class="btn" type="button" onclick="window.print()">Print ticket</button>{% endif %}
+  {% if b.can_cancel %}
+  <form method="post" action="{{ url_for('booking.cancel', booking_id=b.booking_id) }}"
+        onsubmit="return confirm('Cancel this booking? Your seats will be released.')">
+    {{ csrf() }}<button class="btn ghost danger" type="submit">Cancel booking</button>
+  </form>
+  {% endif %}
+  <a class="btn ghost" href="{{ url_for('booking.history') }}">All bookings</a>
+</div>
+{% if b.state == 'Upcoming' and not b.can_cancel %}
+  <p class="muted center-text no-print">Cancellation closes {{ cutoff }} hours before the show.</p>
+{% elif b.can_cancel %}
+  <p class="muted center-text no-print">You can cancel until {{ cutoff }} hours before the show.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import movie_card %}
+{% block content %}
+<section class="hero">
+  <span class="offer">Book online, skip the queue</span>
+  <h1>Pick your seat.<br>Skip the queue.</h1>
+  <p class="lead">Find a show in your city, choose your seats, and book your ticket.</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('movies.list_movies') }}">Browse movies</a>
+    {% if not g.user %}<a class="btn ghost" href="{{ url_for('auth.register') }}">Create account</a>{% endif %}
+  </div>
+</section>
+
+<section>
+  <h2>Now showing</h2>
+  <div class="movie-grid">{% for m in featured %}{{ movie_card(m) }}{% endfor %}</div>
+</section>
+{% endblock %}
