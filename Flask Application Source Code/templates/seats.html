@@ -77,6 +77,35 @@
     });
   });
   update();
+
+  // Every 5 seconds, re-read this same page and copy the seat states from it, so seats that
+  // other people reserve or book show as "On hold" / "Booked" without a reload.
+  function refreshSeats() {
+    if (document.hidden) { return; }
+    fetch(window.location.href, { credentials: "same-origin" })
+      .then(function (r) { return r.ok && !r.redirected ? r.text() : null; })
+      .then(function (html) {
+        if (!html) { return; }
+        var doc = new DOMParser().parseFromString(html, "text/html"), lost = [];
+        boxes.forEach(function (b) {
+          var fresh = doc.querySelector('input[name="seats"][value="' + b.value + '"]');
+          if (!fresh) { return; }
+          var seat = b.nextElementSibling, fseat = fresh.nextElementSibling;
+          seat.classList.toggle("held", fseat.classList.contains("held"));
+          seat.classList.toggle("unavailable", fseat.classList.contains("unavailable"));
+          if (fresh.disabled) { if (b.checked) { lost.push(b.value); b.checked = false; } b.disabled = true; }
+          else { b.disabled = false; }
+          b.setAttribute("aria-label", fresh.getAttribute("aria-label"));
+        });
+        if (lost.length) {
+          hint.textContent = "Seat " + lost.join(", ") + (lost.length > 1 ? " were" : " was") +
+            " just taken by someone else. We removed it from your selection.";
+        }
+        update();
+      })
+      .catch(function () {});
+  }
+  setInterval(refreshSeats, 5000);
 })();
 </script>
 {% endblock %}
