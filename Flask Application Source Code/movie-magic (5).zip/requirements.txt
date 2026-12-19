@@ -1,6 +1,0 @@
-Flask==3.0.3
-Flask-WTF==1.2.1
-Werkzeug==3.0.3
-python-dotenv==1.0.1
-gunicorn==22.0.0
-# boto3 is added in Milestone 2 (DynamoDB) and Milestone 3 (SNS)
