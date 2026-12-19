@@ -1,2 +1,28 @@
+
+# Python cache
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Local application data
+data/
+
+# Test and development files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

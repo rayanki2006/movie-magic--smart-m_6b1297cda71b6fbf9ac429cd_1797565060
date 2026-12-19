@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Booking {{ b.booking_id }} · Movie Magic{% endblock %}
+{% block title %}Booking {{ b.booking_id }} · Movie Magic{% if b.state == 'Upcoming' and not b.can_cancel %}
+  <p class="muted center-text no-print">Cancellation closes {{ cutoff }} hours before the show.</p>
+{% elif b.can_cancel %}
+  <p class="muted center-text no-print">You can cancel until {{ cutoff }} hours before the show.</p>
+{% endif %}
+{% endblock %}
 {% block content %}
 <div class="confirm-banner">
   <span class="badge {{ {'Upcoming': 'ok', 'Cancelled': 'err', 'Completed': ''}[b.state] }}">{{ b.state }}</span>

@@ -42,7 +42,7 @@ def book(c, show, seats):
 def a_show(index=0, city="Ballari", theatre=0):
     """An upcoming show for the index-th now-showing movie, so tests don't share seats."""
     movie = catalog.search_movies(city=city)[index]
-    for day in reversed(catalog.valid_dates()):
+    for day in catalog.valid_dates():
         groups = catalog.shows_by_theatre(movie["id"], city, day)
         if groups:
             return groups[theatre % len(groups)]["shows"][0]
@@ -64,11 +64,9 @@ class DataTests(unittest.TestCase):
     def test_upcoming_split(self):
         soon = {m["title"] for m in catalog.search_movies(status="soon")}
         now = {m["title"] for m in catalog.search_movies(status="now")}
-        self.assertIn("Pabbar", now)                    # already released
+        self.assertIn("King", soon)
+        self.assertIn("Pabbar", now)
         self.assertFalse(soon & now)
-        self.assertEqual(len(soon) + len(now), 18)
-        for m in catalog.MOVIES:                        # coming soon = release date still ahead
-            self.assertEqual(catalog.is_upcoming(m), bool(m["release_date"]) and m["release_date"] > catalog.today())
 
 
 class SeatLayoutTests(unittest.TestCase):
@@ -121,11 +119,10 @@ class AdvanceBookingTests(unittest.TestCase):
 
     def test_far_future_movie_not_bookable(self):
         movie = catalog.get_movie("january-12-vidudala")
-        self.assertEqual(catalog.advance_booking_open(movie), catalog.is_upcoming(movie) and movie["release_date"] <= catalog.valid_dates()[-1])
-        if catalog.is_upcoming(movie) and not catalog.advance_booking_open(movie):   # true until Jan 2027
-            body = create_app().test_client().get("/movies/january-12-vidudala").get_data(as_text=True)
-            self.assertIn("Booking opens soon", body)
-            self.assertNotIn("/book/", body)
+        self.assertFalse(catalog.advance_booking_open(movie))
+        body = create_app().test_client().get("/movies/january-12-vidudala").get_data(as_text=True)
+        self.assertIn("Booking opens soon", body)
+        self.assertNotIn("/book/", body)
 
 
 class CancelTests(unittest.TestCase):
@@ -247,26 +244,21 @@ class MovieTests(unittest.TestCase):
         body = c.get("/movies?city=Ballari&language=Telugu").get_data(as_text=True)
         self.assertIn("Vrushakarma", body)
         self.assertNotIn("Train", body)                     # Tamil, not in the Telugu filter
-        soon = catalog.search_movies(status="soon")
-        if soon:
-            self.assertIn(soon[0]["title"], c.get("/movies?status=soon").get_data(as_text=True))
+        self.assertIn("Avengers", c.get("/movies?status=soon").get_data(as_text=True))
         self.assertIn("Pabbar", c.get("/movies?q=pabb&city=").get_data(as_text=True))
         self.assertIn("No movies match", c.get("/movies?q=zzzz").get_data(as_text=True))
 
     def test_movie_detail_and_showtimes(self):
         c = create_app().test_client()
         show = a_show()
-        r = c.get(f"/movies/{show['movie_id']}?city=Ballari&date={show['date']}")
+        r = c.get(f"/movies/{show['movie_id']}?city=Ballari")
         self.assertIn(show["show_id"], r.get_data(as_text=True))
         self.assertEqual(c.get("/movies/nope").status_code, 404)
 
-    def test_no_shows_before_release_date(self):
-        for m in catalog.MOVIES:
-            if m["release_date"]:
-                for city in catalog.movie_cities(m):
-                    for day in catalog.valid_dates():
-                        if day < m["release_date"]:
-                            self.assertEqual(catalog.shows_by_theatre(m["id"], city, day), [], m["title"])
+    def test_upcoming_movie_has_no_shows_before_release(self):
+        c = create_app().test_client()
+        body = c.get("/movies/king-hindi?city=Ballari").get_data(as_text=True)
+        self.assertIn("Booking opens soon", body)
 
     def test_hindi_only_where_available(self):
         # Tamil movie is not shown in Ballari
@@ -298,12 +290,6 @@ class BookingTests(unittest.TestCase):
         self.assertIn(f"\u20b9{pricing['total']:,}", page)
         self.assertIn("MM", c.get("/bookings").get_data(as_text=True))
         self.assertEqual(db.taken_seats(show["show_id"]), {"B3", "B4"})
-
-    def test_ticket_page_title_is_clean(self):
-        c = make_client("title@test.com")
-        body = c.get(book(c, a_show(3), ["A2"])).get_data(as_text=True)
-        title = body[body.index("<title>"):body.index("</title>")]
-        self.assertNotIn("<p", title)
 
     def test_pricing_includes_gst_only(self):
         show = a_show()

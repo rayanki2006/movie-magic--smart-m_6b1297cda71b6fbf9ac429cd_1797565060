@@ -4,6 +4,8 @@ Movies are read from movies.json. Showtimes are generated for the next few days,
 so the schedule never goes stale. In Milestone 2 the movies can move into the
 DynamoDB `Movies` table; the function names here can stay the same.
 """
+import boto3
+from config import Config
 import json
 import os
 import re
@@ -63,6 +65,33 @@ def today():
 
 # ---------- movies ----------
 def _load_movies():
+    # Read from DynamoDB
+    if Config.MM_STORAGE == "dynamodb":
+        dynamodb = boto3.resource(
+            "dynamodb",
+            region_name=Config.AWS_REGION
+        )
+
+        table = dynamodb.Table(Config.MOVIES_TABLE)
+
+        movies = []
+        response = table.scan()
+
+        movies.extend(response.get("Items", []))
+
+        while "LastEvaluatedKey" in response:
+            response = table.scan(
+                ExclusiveStartKey=response["LastEvaluatedKey"]
+            )
+            movies.extend(response.get("Items", []))
+
+        # Convert DynamoDB key "Movies" into application field "id"
+        for movie in movies:
+            movie["id"] = movie.pop("Movies")
+
+        return movies
+
+    # Read from local JSON
     with open(os.path.join(BASE_DIR, "movies.json"), encoding="utf-8") as f:
         return json.load(f)
 

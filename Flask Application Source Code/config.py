@@ -1,3 +1,4 @@
+
 import os
 from datetime import timedelta
 
@@ -7,13 +8,25 @@ load_dotenv()
 
 
 class Config:
+    # Flask settings
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret-change-me")
     SESSION_COOKIE_NAME = "mm_session"
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)   # idle timeout (renewed on each request)
-    ABSOLUTE_SESSION_HOURS = 8                            # forced re-login after this long
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
+    ABSOLUTE_SESSION_HOURS = 8
     MIN_PASSWORD_LENGTH = 8
-    LOGIN_MAX_FAILS = 5              # failed logins per email ...
+    LOGIN_MAX_FAILS = 5
     LOGIN_MAX_FAILS_PER_IP = 20
-    LOGIN_WINDOW_SECONDS = 15 * 60   # ... within 15 minutes
+    LOGIN_WINDOW_SECONDS = 15 * 60
+
+    # AWS DynamoDB settings
+    AWS_REGION = os.environ.get("AWS_REGION", "ap-southeast-2")
+
+    USERS_TABLE = "Users"
+    MOVIES_TABLE = "Movies"
+    BOOKINGS_TABLE = "Bookings"
+    SEATLOCKS_TABLE = "SeatLocks"
+
+    # Keep JSON storage until DynamoDB integration is tested
+    MM_STORAGE = os.environ.get("MM_STORAGE", "local").lower()
