@@ -28,5 +28,8 @@ class Config:
     BOOKINGS_TABLE = "Bookings"
     SEATLOCKS_TABLE = "SeatLocks"
 
+    # AWS SNS settings
+    SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
+
     # Keep JSON storage until DynamoDB integration is tested
     MM_STORAGE = os.environ.get("MM_STORAGE", "local").lower()
